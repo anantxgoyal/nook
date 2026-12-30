@@ -2,6 +2,15 @@
 
 The newest session comes first. This log records work and verification. See [ROADMAP.md](ROADMAP.md) for proposed features and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
+## Session 010 · 2026-12-30 · Phase 1 push and hosted checks
+
+**Goal** — Publish the Phase 1 branch for review and verify GitHub Actions.
+
+- Confirmed the isolated maintainer account and repository. The first push required GitHub workflow permission. After the maintainer authorised it, pushed `04fd321` to `build/phase-1-foundation` and opened [draft PR #3](https://github.com/anantxgoyal/nook/pull/3) against `main`.
+- Checked the staged files, Wrapper executable bit, whitespace and local documentation links. Excluded local SDK paths, credentials, APKs and build outputs.
+- [Android checks](https://github.com/anantxgoyal/nook/actions/runs/52804550396) triggered for the correct commit. GitHub reported the job queued with no assigned runner at the last check. Hosted verification is pending. Keep this log update local for now so a new push does not supersede that run.
+- Next, review the hosted result, push the log update and check the final PR head before merging with approval. Large text and TalkBack remain untested. Phase 2 requires separate approval.
+
 ## Session 009 · 2026-12-30 · Physical device test
 
 **Goal** — Check the Phase 1 launcher on a Redmi running Android 16 (API 36) from `build/phase-1-foundation`.
