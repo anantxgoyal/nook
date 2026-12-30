@@ -2,6 +2,14 @@
 
 The newest session comes first. This log records work and verification. See [ROADMAP.md](ROADMAP.md) for proposed features and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
+## Session 004 · 2026-12-30 · Documentation pull request
+
+**Goal** — Bring the initial project documentation from `docs/project-setup` into `main` with maintainer approval.
+
+Opened [pull request #1](https://github.com/anantxgoyal/nook/pull/1) as `anantxgoyal`. Verified that the change covers 12 Markdown files and preserves the supplied roadmap, GPLv3 licence and Android ignore rules.
+
+No Android build or tests were run. The repository remains in planning until the maintainer approves application development.
+
 ## Session 003 · 2026-12-30 · Initial documentation commit
 
 **Goal** — Publish the planning and contributor guides on `docs/project-setup` under the maintainer's GitHub account.
