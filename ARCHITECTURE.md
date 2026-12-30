@@ -2,12 +2,27 @@
 
 Nook starts with one Android app module and one authoritative inventory per device. The design below describes future boundaries. No source tree, persistence model or schema exists yet.
 
+## Android identity
+
+**Decision accepted on 30 December 2026.** The permanent release application ID is `io.github.anantxgoyal.homeinventory`. The prefix identifies the original GitHub maintainer and the last segment describes the household inventory. Nook remains the working display name. A change of title, website, repository or maintainer must leave the release ID intact.
+
+| Purpose | Value for the future Android project |
+| --- | --- |
+| Release application ID | `io.github.anantxgoyal.homeinventory` |
+| Initial namespace and base Kotlin package | `io.github.anantxgoyal.homeinventory` |
+| Debug application ID | `io.github.anantxgoyal.homeinventory.debug` |
+| Launcher labels | Nook for release, Nook (Debug) for local testing |
+
+Set the [application ID explicitly](https://developer.android.com/build/configure-app-module) when creating the project. Keep the initial namespace identical for simplicity. A [debug suffix](https://developer.android.com/build/build-variants) lets test and release apps coexist with separate data. Never assume that a prototype inventory will transfer into a release install.
+
+This decision records an identifier. It does not reserve it with a distributor. Recheck availability before distribution. Keep the release ID consistent across GitHub and F-Droid, preserve signing continuity and test an actual update before promising interchangeability. See [signing policy](SECURITY.md#signing-plan).
+
 ## Proposed layout
 
 ```text
 app/
   src/main/
-    java/<application-package>/
+    java/io/github/anantxgoyal/homeinventory/
       feature/       find, places and item editing
       data/          repositories, local persistence and search
       ui/theme/      shared Material 3 styles
@@ -19,7 +34,7 @@ gradle/              version catalog and verified wrapper
 .github/workflows/   checks after a build exists
 ```
 
-Select a durable application ID before scaffolding. Keep the working title independent of the ID. Introduce new modules only when a testing, build or ownership problem justifies them.
+Introduce new modules only when a testing, build or ownership problem justifies them. See the [0.1.0 plan](PLAN-0.1.0.md) for the first implementation steps after approval.
 
 ## A move from tap to result
 

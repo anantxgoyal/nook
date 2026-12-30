@@ -22,9 +22,11 @@ git switch -c docs/clarify-testing
 
 ## Proposed 0.1.0 issues
 
+Use the [prototype plan](PLAN-0.1.0.md) for task order, acceptance examples and the household trial. The [permanent application ID](ARCHITECTURE.md#android-identity) is settled. Implementation still needs maintainer approval.
+
 | Order | Outcome | Acceptance check |
 | --- | --- | --- |
-| 1 | Approve the application ID and toolchain, then establish the smallest build and CI | A clean checkout works with the verified wrapper and no production credentials |
+| 1 | Verify the toolchain and establish the smallest build and CI | A clean checkout works with the verified wrapper, chosen ID and no production credentials |
 | 2 | Create and rename nested places | Children follow a renamed parent and cycles are refused |
 | 3 | Add and rename an item with a place | English and Hindi examples survive a restart offline |
 | 4 | Find an item | The correct full path is visible and exact names win |

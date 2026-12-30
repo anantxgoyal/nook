@@ -10,7 +10,7 @@ Imagine two chargers, one in the study and one in the bedroom. A search for “c
 - Use readable names and wrap paths at natural breaks. Emphasise the final container without hiding its parents. Give repeated names enough context to distinguish them.
 - When a search fails, keep the query editable. When a move succeeds, show its destination and offer Undo. A failed move must leave the last saved location visible.
 - Start with a name and place. Later, suggest a shared vector from a small offline dictionary. Let people override it per item with another illustration, a system emoji or a photo. Keep names readable if media disappears.
-- Leave temporary locations, uncertainty labels and corrections to their roadmap milestones. Never guess where a missing object went.
+- In 0.1.0, label the path **Last saved location**. Let a relative correct one known location through **Move** and undo a mistake on the shared phone. Leave temporary locations and explicit “Not here” and “Found here” states for later. Never guess where a missing object went.
 
 ## Material 3 palette
 

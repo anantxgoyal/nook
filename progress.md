@@ -2,6 +2,30 @@
 
 The newest session comes first. This log records work and verification. See [ROADMAP.md](ROADMAP.md) for proposed features and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
+## Session 007 · 2026-12-30 · Prototype planning review
+
+**Goal** — Bring the v0.1.0 planning documents from `docs/v0.1.0-plan` into `main` with maintainer approval.
+
+Opened [pull request #2](https://github.com/anantxgoyal/nook/pull/2) as `anantxgoyal`. Verified 52 internal links and confirmed that only eight Markdown files changed. The roadmap, licence and ignore rules are unchanged.
+
+The Android build, device tests and household trial remain unrun. Wait for explicit approval before starting implementation.
+
+## Session 006 · 2026-12-30 · Shared-phone corrections
+
+**Goal** — Clarify how a relative can correct a single location and undo a mistake on `docs/v0.1.0-plan`.
+
+- Added the [spare keys scenario](PLAN-0.1.0.md#the-spare-keys-test) and its [testing checklist](TESTING.md#spare-keys-checklist). Keep the previous path when the new location is unknown. Only the selected item changes when a relative knows where it is.
+- Reviewed the documentation links and the expected paths after a correction and an undo. The household trial and device checks remain unrun. The next step is documentation review. Application development still needs explicit approval.
+
+## Session 005 · 2026-12-30 · Prototype planning and Android identity
+
+**Goal** — Decide the permanent application ID and plan 0.1.0 on `docs/v0.1.0-plan`.
+
+- Recorded the maintainer's choice of `io.github.anantxgoyal.homeinventory` as the [permanent release ID](ARCHITECTURE.md#android-identity). Nook remains the working title.
+- Wrote the [prototype plan](PLAN-0.1.0.md) with seven work items, English and Hindi search examples, move and undo rules, device checks and a two-person household trial.
+- Checked the ID format, proposed package path and internal links. The existing roadmap and licence are unchanged. Public listing checks found no exact match on Google Play or F-Droid. Availability is not guaranteed and no ID was registered.
+- No app files, builds, tests, GitHub issues or releases were created. Wait for maintainer approval before starting the first build. Toolchain compatibility and household targets remain untested.
+
 ## Session 004 · 2026-12-30 · Documentation pull request
 
 **Goal** — Bring the initial project documentation from `docs/project-setup` into `main` with maintainer approval.
