@@ -1,0 +1,77 @@
+# Nook session log
+
+The newest session comes first. This log records work and verification. See [ROADMAP.md](ROADMAP.md) for proposed features and [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+## Session 004 · 2026-12-30 · Documentation pull request
+
+**Goal** — Bring the initial project documentation from `docs/project-setup` into `main` with maintainer approval.
+
+Opened [pull request #1](https://github.com/anantxgoyal/nook/pull/1) as `anantxgoyal`. Verified that the change covers 12 Markdown files and preserves the supplied roadmap, GPLv3 licence and Android ignore rules.
+
+No Android build or tests were run. The repository remains in planning until the maintainer approves application development.
+
+## Session 003 · 2026-12-30 · Initial documentation commit
+
+**Goal** — Publish the planning and contributor guides on `docs/project-setup` under the maintainer's GitHub account.
+
+### Completed
+
+- Collected the updated README, original roadmap, project guides and session log into one documentation-only change. The private workstation audit stayed outside the repository.
+- Kept the existing GPLv3 licence and Android ignore rules unchanged.
+
+### Verified
+
+- Confirmed the Nook owner login, repository permissions and branch base. Checked the Markdown links and compared the roadmap with the supplied original.
+
+### Next steps
+
+- Review the documentation branch before merging it into `main`. Android development remains on hold until explicitly approved.
+
+## Session 002 · 2026-12-30 · GitHub account isolation
+
+**Goal** — Use the maintainer's GitHub identity for Nook while keeping the default account available for other projects.
+
+**Branch** — `docs/project-setup`.
+
+### Completed
+
+- Checked the upstream URLs and repository-only Git author. Created a separate Windows GitHub CLI profile for Nook and a clone-local `git nook-gh` command.
+- Completed browser authorization for `anantxgoyal`. Scoped the GitHub CLI credential helper to Nook's HTTPS URL in this clone.
+- Documented account checks, sign-in boundaries and the existing approval requirement for remote changes in [AGENTS.md](AGENTS.md).
+
+### Verified
+
+- The local command refused to run without a configured Nook login. The repository still points to `anantxgoyal/nook`.
+- GitHub CLI reported secure keyring storage. `git nook-gh api user --jq .login` returned `anantxgoyal` and GitHub confirmed `ADMIN` access to the repository.
+- An authenticated read of the remote main branch used Nook's helper. The original default account and CLI configuration remained unchanged. No global Git configuration was added.
+
+### Pending
+
+- No push was attempted. Remote changes still require maintainer approval. Recreate the local alias and helper if moving to a new clone.
+- Android development remains on hold pending explicit approval.
+
+## Session 001 · 2026-12-30 · Workstation and project preparation
+
+**Goal** — Prepare a lightweight Windows development environment and agree on a workflow before writing Android code.
+
+**Branch** — `docs/project-setup`, based on `main` at `127936e`.
+
+### Completed
+
+- Inspected the upstream repository, cloned it locally, opened it in VS Code and configured a repository-only Git author with a GitHub no-reply address.
+- Chose Codex, VS Code, a local JDK and Android SDK, physical USB testing and future GitHub Actions checks. Kept the existing Platform-Tools installation.
+- Installed Temurin 17, Android command-line tools, API 37.0 and Build Tools 36.0.0. Configured user-level environment variables.
+- Preserved the supplied roadmap and existing GPLv3 licence. Prepared the README, agent instructions, design, architecture, contributor, privacy, security, build, test and changelog documents. Added this ongoing log.
+
+### Verified
+
+- GitHub read access, local branch, Git author, roadmap integrity, licence integrity and internal documentation links.
+- Java and javac 17.0.21.1, Android CLI, resource packaging tools, D8, Android Lint and signing-tool version checks.
+- Android CLI listed Command-line Tools 24.0, Build Tools 36.0.0 and platform 37.0 revision 2. The target inventory recognized API 37.0.
+- ADB recognized an authorized physical ARM64 phone running Android 16 (API 36). No app was installed.
+
+### Pending
+
+- Owner authentication for future remote changes. No push, release, remote workflow or production key was created.
+- No project, Gradle Wrapper, application code, database schema, tests or APK exists yet. Build compatibility, minimum API support and performance remain untested.
+- Wait for explicit approval before starting 0.1.0. The first development decision will be a durable application ID, followed by a minimal verified build and CI checks.
