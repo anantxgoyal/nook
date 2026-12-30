@@ -9,7 +9,7 @@
 
 ## The first household
 
-Start on one shared phone. The proposed [0.1.0 prototype](ROADMAP.md#what-to-ship) covers nested places, adding and renaming, search, moving an item and undoing a move. Test with English and Hindi names from day one. A Hindi interface, pictures and portable backups come later. A correct answer matters more than a fast guess.
+Start on one shared phone. The [0.1.0 prototype plan](PLAN-0.1.0.md) covers nested places, adding and renaming, search, moving an item and undoing a move. Test with English and Hindi names from day one. A Hindi interface, pictures and portable backups come later. A correct answer matters more than a fast guess.
 
 ## Commitments
 

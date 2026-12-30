@@ -25,6 +25,16 @@ References include [Xiaomi developer options](https://www.mi.com/global/support/
 
 Use synthetic fixtures in automated checks. Cover hierarchy, ranking and undo with unit tests. Exercise the real bundled SQLite driver, restart persistence, migrations and Compose interactions on Android. Test API 26 and a recent API in CI or on additional hardware before release. A current phone alone cannot validate the minimum.
 
+### Spare keys checklist
+
+Run the [shared-phone scenario](PLAN-0.1.0.md#the-spare-keys-test) in airplane mode. Use two differently tagged test objects, both entered as **Spare keys**. One person enters them. A second person performs the corrections without coaching.
+
+- [ ] Save one set in Drawing room → Almirah → Drawer 2 and the other in Bedroom → Cupboard. Add a pencil to Drawer 2 as a control. Search for `key` and distinguish the sets by their full paths.
+- [ ] Move the first set physically without updating the app. Finding the drawer empty counts as a miss. While the destination is unknown, view the result and cancel **Move**. Verify both saved paths remain unchanged.
+- [ ] Once the relative finds the first set on Study → Table, have them correct that result. Check the old and new paths before confirming. Search again and verify the bedroom set and pencil stayed put.
+- [ ] Simulate an accidental second move to Kitchen → Shelf in the app only. Rotate the phone and tap **Undo**. Confirm the selected set returns to Study → Table, even if search results changed order. Reopen the app and check all three paths.
+- [ ] In a separate automated check, simulate a failed save and a failed undo. Each must retain the last committed path and show an error. After a newer edit, an old undo must never overwrite it.
+
 ## As capabilities arrive
 
 - Export and commit Room schemas. Upgrade from every supported version. Verify identifiers, links, contents and rebuilt search results. Simulate interruption, low storage and malformed archives. Preserve the old inventory on failure.
