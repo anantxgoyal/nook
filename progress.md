@@ -2,6 +2,14 @@
 
 The newest session comes first. This log records work and verification. See [ROADMAP.md](ROADMAP.md) for proposed features and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
+## Session 007 · 2026-12-30 · Prototype planning review
+
+**Goal** — Bring the v0.1.0 planning documents from `docs/v0.1.0-plan` into `main` with maintainer approval.
+
+Opened [pull request #2](https://github.com/anantxgoyal/nook/pull/2) as `anantxgoyal`. Verified 52 internal links and confirmed that only eight Markdown files changed. The roadmap, licence and ignore rules are unchanged.
+
+The Android build, device tests and household trial remain unrun. Wait for explicit approval before starting implementation.
+
 ## Session 006 · 2026-12-30 · Shared-phone corrections
 
 **Goal** — Clarify how a relative can correct a single location and undo a mistake on `docs/v0.1.0-plan`.
