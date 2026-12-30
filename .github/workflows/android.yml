@@ -1,0 +1,66 @@
+name: Android checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          validate-wrappers: true
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+
+      - name: Check the SDK and Wrapper
+        run: |
+          test -f "$ANDROID_HOME/platforms/android-37.1/android.jar"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          ./gradlew --version
+
+      - name: Check Kotlin formatting
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint -o "$RUNNER_TEMP/ktlint"
+          echo "863fb449dff3d682a28eef9d00efec86e7da80228a413a11d235eda7472478e5  $RUNNER_TEMP/ktlint" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/ktlint" 'app/src/**/*.kt' '*.gradle.kts' 'app/*.gradle.kts'
+
+      - name: Build debug APK, run manifest tests and lint
+        run: ./gradlew --no-daemon --dependency-verification strict :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+
+      - name: Check the packaged debug app
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -F "package: name='io.github.anantxgoyal.homeinventory.debug'" "$RUNNER_TEMP/badging.txt"
+          grep -F "launchable-activity: name='io.github.anantxgoyal.homeinventory.MainActivity'" "$RUNNER_TEMP/badging.txt"
+
+      - name: Keep the main branch debug APK for three days
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nook-debug-${{ github.sha }}
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 3

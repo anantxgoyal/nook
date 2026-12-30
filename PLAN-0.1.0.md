@@ -1,6 +1,6 @@
 # Nook 0.1.0 · Household prototype
 
-**Planning only · 30 December 2026.** The [Android application ID](ARCHITECTURE.md#android-identity) is settled. The flows and acceptance criteria below are proposals for the first prototype. No app exists yet. Begin implementation only after explicit maintainer approval.
+**Phase 1 only · 30 December 2026.** The maintainer approved the Android foundation, Gradle Wrapper and CI. The [Android application ID](ARCHITECTURE.md#android-identity) is settled. The flows below remain proposals. Wait for separate approval before starting persistence or any inventory feature.
 
 **Question to answer** — Can one person enter an object and another person find the right drawer, without coaching, on one shared phone in airplane mode?
 

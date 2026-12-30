@@ -5,7 +5,9 @@
 > **Spare keys**<br>
 > Drawing room → Almirah → Drawer 2
 
-**Project status — planning.** Nook is a working name. This repository contains the product plan and contributor guides. There is no Android project, installable APK or published release yet.
+**Project status — 0.1.0 foundation.** Nook is a working name. The Android project contains a minimal launcher with English and Hindi text, a Gradle Wrapper and a CI workflow. There are no inventory features or published releases yet.
+
+For a local debug build, follow [BUILDING.md](BUILDING.md). The debug app uses its own ID and displays **Nook (Debug)**. No signing secrets are needed.
 
 ## The first household
 
@@ -15,7 +17,7 @@ Start on one shared phone. The [0.1.0 prototype plan](PLAN-0.1.0.md) covers nest
 
 - Keep core tasks available in airplane mode. No accounts, ads, tracking, required cloud services or proprietary app dependencies.
 - Let people own and eventually export their inventory. Minimise permissions and keep household details out of logs.
-- Design for older phones, large text and TalkBack. Android 8.0 (API 26) is the proposed minimum.
+- Design for older phones, large text and TalkBack. The foundation supports Android 8.0 (API 26) and later.
 - Aim for GitHub Releases and F-Droid. Neither distribution channel is live.
 
 ## Explore the project
@@ -25,7 +27,7 @@ Start on one shared phone. The [0.1.0 prototype plan](PLAN-0.1.0.md) covers nest
 | [Roadmap](ROADMAP.md) · [Design](DESIGN.md) | Milestones, household trials and interaction choices |
 | [Architecture](ARCHITECTURE.md) · [Building](BUILDING.md) | Proposed structure and toolchain preparation |
 | [Testing](TESTING.md) · [Contributing](CONTRIBUTING.md) | Acceptance checks, pull requests and releases |
-| [Privacy](PRIVACY.md) · [Security](SECURITY.md) | Data handling goals and reporting guidance |
+| [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY.md) | Data handling, reporting guidance and build dependencies |
 | [Session log](progress.md) · [Changelog](CHANGELOG.md) · [Agent guide](AGENTS.md) | Work by session, release history and Codex instructions |
 
 ## Licence
