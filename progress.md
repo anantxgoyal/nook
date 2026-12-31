@@ -2,6 +2,44 @@
 
 The newest session comes first. This log records work and verification. See [ROADMAP.md](ROADMAP.md) for proposed features and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
+## Session 011 · 2026-12-31 · Phase 1 integration
+
+**Goal** — Verify hosted CI and integrate `build/phase-1-foundation` through [PR #3](https://github.com/anantxgoyal/nook/pull/3).
+
+- Confirmed that [Android checks on the foundation commit](https://github.com/anantxgoyal/nook/actions/runs/52804550396) passed without failures. No CI fix was needed. The remaining branch changes cover only this session log.
+- The maintainer authorised merging after all checks pass on the final PR commit. See the [PR checks](https://github.com/anantxgoyal/nook/pull/3/checks) and [main branch runs](https://github.com/anantxgoyal/nook/actions/workflows/android.yml?query=branch%3Amain) for the final results and debug artifact.
+- Large text and TalkBack remain untested. Phase 2 requires separate approval.
+
+## Session 010 · 2026-12-30 · Phase 1 push and hosted checks
+
+**Goal** — Publish the Phase 1 branch for review and verify GitHub Actions.
+
+- Confirmed the isolated maintainer account and repository. The first push required GitHub workflow permission. After the maintainer authorised it, pushed `04fd321` to `build/phase-1-foundation` and opened [draft PR #3](https://github.com/anantxgoyal/nook/pull/3) against `main`.
+- Checked the staged files, Wrapper executable bit, whitespace and local documentation links. Excluded local SDK paths, credentials, APKs and build outputs.
+- [Android checks](https://github.com/anantxgoyal/nook/actions/runs/52804550396) triggered for the correct commit. GitHub reported the job queued with no assigned runner at the last check. Hosted verification is pending. Keep this log update local for now so a new push does not supersede that run.
+- Next, review the hosted result, push the log update and check the final PR head before merging with approval. Large text and TalkBack remain untested. Phase 2 requires separate approval.
+
+## Session 009 · 2026-12-30 · Physical device test
+
+**Goal** — Check the Phase 1 launcher on a Redmi running Android 16 (API 36) from `build/phase-1-foundation`.
+
+- Confirmed an authorised USB connection and verified the local debug APK hash, signature, package and launcher. The phone initially blocked installation pending its separate USB install setting.
+- Installed `0.1.0-debug` and verified the launcher, foreground process and rendering. Android reported 1,427 ms for one cold start. One of three initial frames was flagged as janky. This is a debug observation, not a performance benchmark.
+- The maintainer confirmed the icon, title, English text and absence of permission prompts. Verified the Hindi subtitle visually with the maintainer and restored the app to the system language.
+- With airplane mode on and Wi-Fi off, the launcher reopened from a stopped process in 925 ms and stayed in the foreground. The maintainer confirmed readable dark mode text and both orientations. Android recorded no crash or unresponsive app exits during the test.
+- Stopped at the maintainer's request. Large text and TalkBack remain for a later test. Hosted CI is untested. Await approval before pushing the foundation or starting Phase 2.
+
+## Session 008 · 2026-12-30 · Android foundation
+
+**Goal** — Start only Phase 1 of 0.1.0 on `build/phase-1-foundation`. Leave persistence and inventory features for later approval.
+
+- Added one Kotlin and Compose app module, a static launcher, English and Hindi resources, a separate debug identity and backup exclusions. Added a version catalog, Gradle Wrapper, manifest tests and [Android CI](.github/workflows/android.yml).
+- Verified the distribution and Wrapper JAR against Gradle's published SHA-256 values. Both launchers started Gradle 9.6.0 on JDK 17. Added dependency locks and checksums. Local ktlint and actionlint checks passed.
+- The first build exposed a Compose SDK requirement. Installed SDK Platform 37.1 alongside 37.0 and updated the project and CI. Gradle also installed SDK Platform-Tools 37.0.3. Minimum API 26 and target API 37 are unchanged.
+- Verified the final debug APK (13.41 MB), signature, launcher and `.debug` ID. Three merged-manifest tests passed, including backup and permission checks. Offline lint reported no issues. Online lint flagged newer Gradle and Android plugin versions. Retained the compatible pair documented in [BUILDING.md](BUILDING.md).
+- Repeated the build, tests and lint offline with strict verification in a clean source copy. All 55 tasks executed successfully using cached dependencies. The clean APK was 12.90 MB. All 122 extracted entries matched the incremental APK by SHA-256, but the archives differed.
+- Hosted CI and phone checks remain untested. Next, review the local branch and run the [device checks](TESTING.md#foundation-checks) when authorised. Wait for approval to push or begin Phase 2.
+
 ## Session 007 · 2026-12-30 · Prototype planning review
 
 **Goal** — Bring the v0.1.0 planning documents from `docs/v0.1.0-plan` into `main` with maintainer approval.

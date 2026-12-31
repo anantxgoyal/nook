@@ -1,6 +1,6 @@
 # Contributing to Nook
 
-Nook is in planning. Documentation, accessibility feedback and reproducible research are useful now. Wait for maintainer approval before starting the Android project.
+Nook is in the foundation phase. Changes to build tooling, CI and its documentation belong here. Wait for maintainer approval before starting persistence or inventory features.
 
 ## A change from idea to review
 
@@ -22,7 +22,7 @@ git switch -c docs/clarify-testing
 
 ## Proposed 0.1.0 issues
 
-Use the [prototype plan](PLAN-0.1.0.md) for task order, acceptance examples and the household trial. The [permanent application ID](ARCHITECTURE.md#android-identity) is settled. Implementation still needs maintainer approval.
+Use the [prototype plan](PLAN-0.1.0.md) for task order, acceptance examples and the household trial. The [permanent application ID](ARCHITECTURE.md#android-identity) is settled. Only the foundation is authorised.
 
 | Order | Outcome | Acceptance check |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ These are proposed tasks. No issues or milestones are created by this document.
 
 ## Continuous integration plan
 
-- Once a build exists, trigger checks on pull requests and pushes to main. Use an ordinary hosted Linux runner, explicit timeouts, read-only repository contents and actions pinned to reviewed full commit hashes. Cancel superseded PR runs. Use the pull request event for untrusted code. Never expose secrets to it.
+- The [Android workflow](.github/workflows/android.yml) targets pull requests into main and pushes to main. It uses a hosted Linux runner, a timeout, read-only repository contents and actions pinned to full commit hashes. Superseded PR runs are cancelled. Never expose secrets to PR code.
 - Validate the wrapper and dependency checksums. Set up the pinned JDK and SDK, then run formatting, lint, unit tests and a debug build. Keep debug artifacts short-lived for authorized testers. Skip uploading private logs and real data. Run device tests at the minimum and a recent API before tagging.
 - Keep the release path separate and manually approved. Build a clean release from the reviewed commit. Compare independent unsigned outputs and investigate differences before claiming reproducibility. Record the exact toolchain, source revision and checksums.
 - Review updates monthly and urgent security fixes promptly. Group related upgrades, verify release notes and licences, rerun migration and device tests, compare size and update pins. Keep old data readable. Delay a release if recovery is uncertain.

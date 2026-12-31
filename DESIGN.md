@@ -1,6 +1,6 @@
 # Design direction
 
-These are proposed interactions. No screens have been built. The [roadmap](ROADMAP.md#interface-direction) defines feature timing.
+Phase 1 presents a static launcher with an original vector house and drawer, the app name and a localised description. It follows the system light or dark theme. The interactions below are planned. The [roadmap](ROADMAP.md#interface-direction) defines feature timing.
 
 ## Find a place quickly
 

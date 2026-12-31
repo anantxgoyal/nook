@@ -1,6 +1,24 @@
 # Testing plan
 
-No application tests have run. The first acceptance question is whether somebody can find an object another person added without coaching.
+Phase 1 covers the Android foundation. The household tests below are for future versions. The first product question is whether somebody can find an object another person added without coaching.
+
+## Foundation checks
+
+From the repository root in PowerShell, use the [build prerequisites](BUILDING.md#windows-prerequisites) and run the following checks.
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+$apk = 'app\build\outputs\apk\debug\app-debug.apk'
+& "$env:ANDROID_HOME\build-tools\36.0.0\apksigner.bat" verify --verbose $apk
+& "$env:ANDROID_HOME\build-tools\36.0.0\aapt2.exe" dump badging $apk |
+    Select-String 'package:|launchable-activity:|uses-permission:|sdkVersion:|targetSdkVersion:'
+```
+
+- The [debug tests](app/src/testDebug/java/io/github/anantxgoyal/homeinventory/ManifestTest.kt) inspect the merged manifest, including library declarations. Expect the separate debug ID, minimum API 26, target API 37, no platform permissions and explicit backup controls. AndroidX can supply an app-specific signature permission for internal receivers.
+- Inspect `app/build/reports/tests/testDebugUnitTest/index.html` and `app/build/reports/lint-results-debug.html` after the tasks run. A failed check needs investigation before merge.
+- Expect a valid development signature, package `io.github.anantxgoyal.homeinventory.debug` and launcher `io.github.anantxgoyal.homeinventory.MainActivity`. This verifies packaging. It does not prove the launcher runs correctly on a phone.
+
+For a manual smoke test on an authorised phone, first complete the USB steps below. Then run `.\gradlew.bat :app:installDebug` if Platform-Tools are available under the SDK, or `adb -d install -r $apk` with the APK path above. Open **Nook (Debug)**. Check the launcher in airplane mode, English and Hindi, light and dark themes, landscape, large text and TalkBack. Expect no permission prompts and no inventory controls. Keep any real household data out of prototype builds.
 
 ## Connect a phone from Windows
 

@@ -1,19 +1,19 @@
 # Proposed architecture
 
-Nook starts with one Android app module and one authoritative inventory per device. The design below describes future boundaries. No source tree, persistence model or schema exists yet.
+Nook has one Android app module. Phase 1 contains only a launcher activity, Compose Material 3 content, resources and build checks. The inventory, repositories, ViewModels, navigation and persistence design below are planned. There is no database or schema.
 
 ## Android identity
 
 **Decision accepted on 30 December 2026.** The permanent release application ID is `io.github.anantxgoyal.homeinventory`. The prefix identifies the original GitHub maintainer and the last segment describes the household inventory. Nook remains the working display name. A change of title, website, repository or maintainer must leave the release ID intact.
 
-| Purpose | Value for the future Android project |
+| Purpose | Android project value |
 | --- | --- |
 | Release application ID | `io.github.anantxgoyal.homeinventory` |
 | Initial namespace and base Kotlin package | `io.github.anantxgoyal.homeinventory` |
 | Debug application ID | `io.github.anantxgoyal.homeinventory.debug` |
 | Launcher labels | Nook for release, Nook (Debug) for local testing |
 
-Set the [application ID explicitly](https://developer.android.com/build/configure-app-module) when creating the project. Keep the initial namespace identical for simplicity. A [debug suffix](https://developer.android.com/build/build-variants) lets test and release apps coexist with separate data. Never assume that a prototype inventory will transfer into a release install.
+The app declares its [application ID explicitly](https://developer.android.com/build/configure-app-module) and uses the same namespace. A [debug suffix](https://developer.android.com/build/build-variants) lets test and release apps coexist with separate data. Never assume that a prototype inventory will transfer into a release install.
 
 This decision records an identifier. It does not reserve it with a distributor. Recheck availability before distribution. Keep the release ID consistent across GitHub and F-Droid, preserve signing continuity and test an actual update before promising interchangeability. See [signing policy](SECURITY.md#signing-plan).
 
@@ -27,7 +27,8 @@ app/
       data/          repositories, local persistence and search
       ui/theme/      shared Material 3 styles
     res/             strings, translations and vector resources
-  src/test/          fast local checks
+  src/testDebug/     debug manifest checks
+  src/test/          planned shared local checks
   src/androidTest/   device checks
   schemas/           Room exports once persistence exists
 gradle/              version catalog and verified wrapper

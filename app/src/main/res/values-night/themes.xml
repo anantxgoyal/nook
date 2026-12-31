@@ -1,0 +1,8 @@
+<resources>
+    <color name="background">#111513</color>
+    <color name="foreground">#FAFAF7</color>
+    <color name="secondary_text">#CCD5D1</color>
+    <style name="Theme.Nook" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>

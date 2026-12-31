@@ -1,6 +1,6 @@
 # Privacy commitments
 
-**Planning stage.** There is no app to install. This document describes the intended design. Review actual behaviour and update this notice before distribution.
+**Foundation stage.** The launcher displays bundled text and a vector graphic. It has no inventory input, storage, accounts, advertising or analytics. The manifest disables automatic backup and specifies exclusions for cloud backup and device transfer. Actual transfer behaviour still needs device testing. The following sections describe planned features. Review this notice before distribution.
 
 ## What stays on the phone
 
