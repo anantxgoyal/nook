@@ -2,6 +2,14 @@
 
 The newest session comes first. This log records work and verification. See [ROADMAP.md](ROADMAP.md) for proposed features and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
+## Session 011 · 2026-12-31 · Phase 1 integration
+
+**Goal** — Verify hosted CI and integrate `build/phase-1-foundation` through [PR #3](https://github.com/anantxgoyal/nook/pull/3).
+
+- Confirmed that [Android checks on the foundation commit](https://github.com/anantxgoyal/nook/actions/runs/52804550396) passed without failures. No CI fix was needed. The remaining branch changes cover only this session log.
+- The maintainer authorised merging after all checks pass on the final PR commit. See the [PR checks](https://github.com/anantxgoyal/nook/pull/3/checks) and [main branch runs](https://github.com/anantxgoyal/nook/actions/workflows/android.yml?query=branch%3Amain) for the final results and debug artifact.
+- Large text and TalkBack remain untested. Phase 2 requires separate approval.
+
 ## Session 010 · 2026-12-30 · Phase 1 push and hosted checks
 
 **Goal** — Publish the Phase 1 branch for review and verify GitHub Actions.
